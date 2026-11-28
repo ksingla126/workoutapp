@@ -105,7 +105,10 @@ const MUSCLES=["Chest","Back","Shoulders","Biceps","Triceps","Quads","Hamstrings
 const EQUIP=["Barbell","Dumbbell","Machine","Cable","Bodyweight","EZ bar","Smith machine","Kettlebell","Landmine","Other"];
 function exLib(){ const pr=(typeof S!=="undefined"&&S.profile)||{}; const custom=[...((pr.setup&&pr.setup.customEx)||[]),...(pr.customEx||[])];
   return [...EXLIB_RAW.map(([id,name,muscle,equip,type,uni])=>({id,name,muscle,equip,type,uni:!!uni})), ...custom.map(c=>({...c,custom:true}))] }
-const exHay=e=>(e.name+" "+e.muscle+" "+e.equip+(e.type==="t"||e.type==="tw"?" isometric iso static hold":"")).toLowerCase();
+const EX_ALIAS={lmpress1:"one arm half kneeling landmine shoulder press",landmine:"two hand",meadows:"one arm single arm landmine row",bhack:"single leg split squat",onearmrow:"single arm",singlepull:"one arm",singlepush:"one arm"};
+const exHay=e=>(e.name+" "+e.muscle+" "+e.equip+(e.equip==="Dumbbell"?" db":e.equip==="Barbell"?" bb":"")+" "+(EX_ALIAS[e.id]||"")+(e.type==="t"||e.type==="tw"?" isometric iso static hold":"")).toLowerCase().replace(/[-()\/·,]/g," ");
+// every word you type has to appear, in any order ("landmine single arm press" finds Single-Arm Landmine Press)
+const exMatch=(e,q)=>{ const h=exHay(e); return String(q||"").toLowerCase().replace(/[-()\/·,]/g," ").split(/\s+/).filter(Boolean).every(w=>h.includes(w)) };
 function libEx(id){ return exLib().find(e=>e.id===id) }
 // Map onto the app's existing standings/muscle model where it applies
 const LIB_MUSCLE_MAP={Chest:{chest:1},Back:{back:1},Shoulders:{shoulders:1},Biceps:{arms:1},Triceps:{arms:1},Quads:{quads:1},Hamstrings:{hamstrings:1},Glutes:{glutes:1},Calves:{calves:1},Core:{core:1},Forearms:{arms:1}};
@@ -378,7 +381,7 @@ function suMut(fn){ const su=S.profile.setup; fn(su); su.at=Date.now(); commitPl
 /* ----- Exercise picker ----- */
 function exPickerHtml(){
   const q=(SH.q||"").toLowerCase().trim(), mu=SH.mu||"", r=routineById(SH.rid), have=new Set((r&&r.ex||[]).map(e=>e.id));
-  const list=exLib().filter(e=>(!mu||e.muscle===mu)&&(!q||exHay(e).includes(q)));
+  const list=exLib().filter(e=>(!mu||e.muscle===mu)&&(!q||exMatch(e,q)));
   return `<div class="xs-head"><h2>Add exercises</h2><button type="button" class="btn sm" data-xs="close">Done</button></div>
    <input class="xs-search" type="search" placeholder="Search exercises" value="${esc(SH.q||"")}" data-xs-q="1" data-xs-focus="q" autocomplete="off">
    <div class="xs-chips"><button type="button" class="${!mu?"on":""}" data-xs-mu="">All</button>${MUSCLES.map(m=>`<button type="button" class="${mu===m?"on":""}" data-xs-mu="${m}">${m}</button>`).join("")}</div>
@@ -1009,7 +1012,7 @@ function swapHtml(){
      <button type="button" class="swapopt" data-xs-swapmode="routine"><b>Every ${esc(W.dayName)} from now on</b><span>Changes your routine for all future workouts${isToday?" starting today":" starting "+fmtShort(parseYmd(W.k))}. Logged workouts keep what you did, and Standings update to match.</span></button>${pastOf(W.from).length?allFixOpt(W,L):""}` }
   const q=(W.q||"").toLowerCase().trim(), mu=W.mu||"";
   const timed=id=>{ const L=libEx(id); return L? L.type==="t" : !!(typeof X!=="undefined"&&X[id]&&X[id].unit==="sec") };
-  const list=exLib().filter(e=>e.id!==W.from&&(!W.fix||timed(e.id)===timed(W.from))&&(!mu||e.muscle===mu)&&(!q||exHay(e).includes(q)));
+  const list=exLib().filter(e=>e.id!==W.from&&(!W.fix||timed(e.id)===timed(W.from))&&(!mu||e.muscle===mu)&&(!q||exMatch(e,q)));
   return `<div class="xs-head"><h2>${W.fix?`Change ${esc(W.fromName)} to…`:`Swap ${esc(W.fromName)}`}</h2><button type="button" class="btn ghost sm" data-xs="close">Cancel</button></div>
    ${W.fix?`<p class="small muted">Logged the wrong exercise on ${fmtDate(parseYmd(W.k))}? Pick what you actually did. Your sets stay as logged.</p>`:""}
    <input class="xs-search" type="search" placeholder="Search exercises" value="${esc(W.q||"")}" data-xs-q="1" data-xs-focus="q" autocomplete="off">
@@ -1019,7 +1022,7 @@ function swapHtml(){
 }
 function addExHtml(W,inDay){
   const q=(W.q||"").toLowerCase().trim(), mu=W.mu||"";
-  const list=exLib().filter(e=>(!mu||e.muscle===mu)&&(!q||exHay(e).includes(q)));
+  const list=exLib().filter(e=>(!mu||e.muscle===mu)&&(!q||exMatch(e,q)));
   return `<div class="xs-head"><h2>Add to today</h2><button type="button" class="btn sm" data-xs="close">Done</button></div>
    <p class="small muted">Adds to ${fmtDate(parseYmd(W.k))}. When you save the workout, you can keep it in your routine.</p>
    <input class="xs-search" type="search" placeholder="Search exercises" value="${esc(W.q||"")}" data-xs-q="1" data-xs-focus="q" autocomplete="off">
