@@ -50,7 +50,7 @@ const EXLIB_RAW = [
   // Hamstrings
   ["rdl","Romanian Deadlift (Barbell)","Hamstrings","Barbell","w"],["dbrdl","Romanian Deadlift (Dumbbell)","Hamstrings","Dumbbell","w"],
   ["legcurl","Leg Curl (Seated)","Hamstrings","Machine","w"],["lyingcurl","Leg Curl (Lying)","Hamstrings","Machine","w"],
-  ["goodmorning","Good Morning (Barbell)","Hamstrings","Barbell","w"],["nordic","Nordic Curl","Hamstrings","Bodyweight","bw"],
+  ["goodmorning","Good Morning (Barbell)","Hamstrings","Barbell","w"],["nordic","Nordic Curl","Hamstrings","Bodyweight","bw"],["revnordic","Reverse Nordic Curl","Quads","Bodyweight","bw"],
   // Glutes
   ["hipthrust","Hip Thrust (Barbell)","Glutes","Barbell","w"],["machthrust","Hip Thrust (Machine)","Glutes","Machine","w"],
   ["glutebridge","Glute Bridge","Glutes","Bodyweight","bw"],["cablekick","Glute Kickback (Cable)","Glutes","Cable","w"],

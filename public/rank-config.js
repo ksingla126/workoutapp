@@ -68,7 +68,7 @@ window.RANK_CFG = {
     hammer: "hammer ropehammer revcurl", triiso: "pushdown ropepush ohtri dbohtri skull kickback singlepush ezohtri dbskull",
     tricomp: "cgbench jmpress jmsmith", tridip: "tridip machdip benchdipb benchdip diamondpu",
     squat: "lmsquat squat smithsquat hack pendulum beltsquat legpress legpress45 goblet heelgoblet boxsquat bwsquat heelsq jumpsquat", fsquat: "frontsquat",
-    lunge: "lmlunge split bhack lunge stepup revlunge bblunge splitsq bss pistolbox pistol", kneeext: "legext legext1 sissyassist sissy wallsit wallsitw",
+    lunge: "lmlunge split bhack lunge stepup revlunge bblunge splitsq bss pistolbox pistol", kneeext: "legext legext1 revnordic sissyassist sissy wallsit wallsitw",
     deadlift: "deadlift sumodl rackpull tbdl", hinge: "lmrdl rdl dbrdl sldl goodmorning gmbw slrdl dbslrdl",
     hamcurl: "legcurl lyingcurl nordic ghr slidecurl slidecurl1 nordicneg dblegcurl",
     glute: "lmthrust hipthrust machthrust glutebridge smithhip slbridge slthrust dbthrust pullthrough cablekick donkeykick", abduct: "abductor cableabd sidelegraise",
