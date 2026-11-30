@@ -2387,7 +2387,7 @@ function bindLive(k,p){
   const $$=id=>document.getElementById(id);
   $$("lvBack").onclick=closeLive;
   document.querySelectorAll("[data-lvjump]").forEach(b=>b.onclick=()=>{ const ex=p.ex.find(e=>e.id===b.dataset.lvjump); if(!ex||b.disabled) return;
-    TM.focus={id:ex.id,ss:ex.ss||null,pick:true}; TM.restEnd=0; saveTM(); renderLive(); if(!document.querySelector("#liveIn.lvt")){ const m=document.querySelector(".lv-main"); if(m) m.scrollIntoView({block:"nearest",behavior:"smooth"}) } });  // the tower screen doesn't scroll, so nothing to bring into view
+    TM.focus={id:ex.id,ss:ex.ss||null,pick:true}; saveTM(); renderLive(); /* the rest timer keeps running: moving to another floor never resets it */ if(!document.querySelector("#liveIn.lvt")){ const m=document.querySelector(".lv-main"); if(m) m.scrollIntoView({block:"nearest",behavior:"smooth"}) } });  // the tower screen doesn't scroll, so nothing to bring into view
   if($$("lvPlus")) $$("lvPlus").onclick=()=>{TM.restEnd+=30000; TM.restDur+=30; saveTM(); liveTick()};
   if($$("lvSkip")) $$("lvSkip").onclick=()=>{TM.restEnd=0; saveTM(); renderLive()};
   if($$("lvStart")) $$("lvStart").onclick=()=>{TM.restEnd=0; saveTM(); renderLive()};
